@@ -1,0 +1,54 @@
+/* Anagrams play area. Colours come from the variables in style.css so themes can change them. */
+.ana-play { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 18px; touch-action: manipulation; }
+
+.ana-message { min-height: 28px; font-size: 20px; font-weight: 900; letter-spacing: 2px; text-align: center; color: var(--ui-text); text-shadow: 0 1px 6px rgba(0,0,0,0.4); }
+.ana-message.ana-valid { color: #7fe87a; }
+.ana-message.ana-invalid { color: #ff6b6b; }
+
+.ana-row { width: 100%; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; padding: 8px 6px 12px; border-radius: 18px; border: 1px solid transparent; }
+.ana-tiles { background: rgba(0,0,0,0.25); border-color: rgba(255,255,255,0.08); }
+
+.ana-slot, .ana-tile {
+  width: 100%;
+  aspect-ratio: 1;
+  min-width: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 12px;
+  font-family: 'Nunito', sans-serif;
+  font-size: clamp(22px, 7vw, 30px);
+  font-weight: 900;
+  line-height: 1;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* empty slot */
+.ana-slot { background: rgba(0,0,0,0.3); box-shadow: inset 0 2px 6px rgba(0,0,0,0.4); cursor: default; }
+
+/* wooden tile, matching .tile in style.css (the first background is for browsers without color-mix) */
+.ana-tile, .ana-slot.ana-filled {
+  color: var(--tile-text);
+  text-shadow: 0 1px 0 rgba(255,255,255,0.3);
+  background: linear-gradient(160deg, var(--tile-shine) 0%, var(--tile-face) 40%);
+  background: linear-gradient(160deg, var(--tile-shine) 0%, var(--tile-face) 40%, color-mix(in srgb, var(--tile-face) 75%, var(--tile-edge)) 100%);
+  box-shadow: 0 4px 0 var(--tile-edge), 0 6px 10px rgba(0,0,0,0.45), inset 0 2px 0 rgba(255,255,255,0.28);
+  cursor: pointer;
+}
+.ana-tile:active, .ana-slot.ana-filled:active { transform: translateY(2px); }
+
+/* the hole a tile leaves behind when it moves up */
+.ana-tile.ana-used { background: rgba(0,0,0,0.2); box-shadow: none; cursor: default; transform: none; }
+
+.ana-slot:focus-visible, .ana-tile:focus-visible, .ana-actions .btn:focus-visible { outline: 3px solid var(--ui-text); outline-offset: 2px; }
+
+.ana-actions { width: 100%; display: flex; gap: 10px; }
+.ana-actions .btn { flex: 1; min-width: 0; padding-top: 16px; padding-bottom: 16px; font-size: 16px; touch-action: manipulation; }
+.ana-actions .ana-enter { flex: 2; }
+.ana-actions .ana-enter.ana-short { opacity: 0.6; }
+
+.ana-locked { opacity: 0.6; pointer-events: none; }

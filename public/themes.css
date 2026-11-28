@@ -1,0 +1,194 @@
+/* Per-game colour themes and the game tabs. Load after style.css. */
+
+/* Registered as colours so they (and the gradients built from them) can fade between themes. */
+@property --felt        { syntax: '<color>'; inherits: true; initial-value: #356b2e; }
+@property --bg-glow-a   { syntax: '<color>'; inherits: true; initial-value: #4a9040; }
+@property --bg-glow-b   { syntax: '<color>'; inherits: true; initial-value: #285424; }
+@property --tile-face   { syntax: '<color>'; inherits: true; initial-value: #e8c97a; }
+@property --tile-shine  { syntax: '<color>'; inherits: true; initial-value: #f5dfa0; }
+@property --tile-deep   { syntax: '<color>'; inherits: true; initial-value: #c9a040; }
+@property --tile-shadow { syntax: '<color>'; inherits: true; initial-value: #b8913a; }
+@property --tile-edge   { syntax: '<color>'; inherits: true; initial-value: #9a7020; }
+@property --tile-text   { syntax: '<color>'; inherits: true; initial-value: #1a1005; }
+@property --ui-text     { syntax: '<color>'; inherits: true; initial-value: #f0ead0; }
+@property --ui-muted    { syntax: '<color>'; inherits: true; initial-value: rgba(240,234,208,0.55); }
+
+/* ── THEMES ── */
+:root {
+  --bg-glow-a: #4a9040;
+  --bg-glow-b: #285424;
+  --tile-deep: #c9a040;
+  --state-good: #7fe87a;
+  --state-bad: #ff6b6b;
+  --state-warn: #ff9f7a;
+  --state-win: #7fe87a;
+}
+
+/* Word Hunt is the :root palette in style.css, unchanged. */
+
+body[data-theme="anagrams"] {
+  --felt: #503080;
+  --bg-glow-a: #6a45a8;
+  --bg-glow-b: #371f5c;
+  --tile-face: #d2b8f5;
+  --tile-shine: #efe2ff;
+  --tile-deep: #ac89de;
+  --tile-shadow: #9069c4;
+  --tile-edge: #7a55b0;
+  --tile-text: #1d0b33;
+  --line-color: #ff4f9a;
+  --ui-text: #f4eefc;
+  --ui-muted: rgba(244,238,252,0.78);
+  --state-good: #8df5a8;
+  --state-bad: #ffb0b0;
+  --state-warn: #ffb899;
+  --state-win: #8df5a8;
+}
+
+body[data-theme="wordbites"] {
+  --felt: #1f4e8c;
+  --bg-glow-a: #2e68ad;
+  --bg-glow-b: #143663;
+  --tile-face: #b3d7f7;
+  --tile-shine: #dff0ff;
+  --tile-deep: #82b3e3;
+  --tile-shadow: #6196c9;
+  --tile-edge: #4a7fb5;
+  --tile-text: #07182e;
+  --line-color: #ff7a2f;
+  --ui-text: #eef6ff;
+  --ui-muted: rgba(238,246,255,0.78);
+  --state-good: #8df5a8;
+  --state-bad: #ffb0b0;
+  --state-warn: #ffb899;
+  --state-win: #8df5a8;
+}
+
+body[data-theme="mystery"] {
+  --felt: #8c2a2f;
+  --bg-glow-a: #a83a3c;
+  --bg-glow-b: #5f171d;
+  --tile-face: #f7c3b8;
+  --tile-shine: #ffe9e2;
+  --tile-deep: #e29588;
+  --tile-shadow: #c9756a;
+  --tile-edge: #b05a50;
+  --tile-text: #330a0a;
+  --line-color: #ffb81f;
+  --ui-text: #fff1ee;
+  --ui-muted: rgba(255,241,238,0.8);
+  --state-good: #a6ffb4;
+  --state-bad: #ffc857;  /* amber: red text would vanish into the red felt */
+  --state-warn: #ffd08a;
+  --state-win: #ffe08a;
+}
+
+body[data-theme] {
+  background-color: var(--felt);
+  background-image:
+    radial-gradient(ellipse at 30% 20%, var(--bg-glow-a) 0%, transparent 60%),
+    radial-gradient(ellipse at 70% 80%, var(--bg-glow-b) 0%, transparent 60%);
+}
+
+body.tab-ready {
+  transition-property: --felt, --bg-glow-a, --bg-glow-b, --tile-face, --tile-shine, --tile-deep,
+    --tile-shadow, --tile-edge, --tile-text, --ui-text, --ui-muted;
+  transition-duration: 0.4s;
+  transition-timing-function: ease;
+}
+
+/* ── HARDCODED COLOURS IN style.css ──
+   :where() adds no specificity, so state rules such as .tile.selected still win. */
+:where(body[data-theme]) .tile::before {
+  background-image:
+    linear-gradient(160deg, var(--tile-shine) 0%, var(--tile-face) 40%, var(--tile-deep) 100%),
+    repeating-linear-gradient(92deg, transparent 0px, transparent 6px, rgba(0,0,0,0.03) 6px, rgba(0,0,0,0.03) 7px);
+}
+:where(body[data-theme]) .pedestal .block,
+:where(body[data-theme]) .mini-tile {
+  background: linear-gradient(160deg, var(--tile-shine), var(--tile-face) 40%, var(--tile-deep));
+}
+:where(body[data-theme]) .word-display span.valid { color: var(--state-good); }
+:where(body[data-theme]) .word-display span.invalid { color: var(--state-bad); }
+:where(body[data-theme]) #timer-val.urgent { color: var(--state-bad); }
+:where(body[data-theme]) .winner-text,
+:where(body[data-theme]) .pedestal.you .who { color: var(--state-win); }
+:where(body[data-theme]) .error,
+:where(body[data-theme]) .delete-game { color: var(--state-warn); }
+
+/* app.js sets the swipe line colour as an SVG attribute; green keeps that original. */
+body[data-theme]:not([data-theme="wordhunt"]) #line-svg line { stroke: var(--line-color); }
+
+/* ── TABS ── */
+.tab-row {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 4px;
+  width: 100%;
+}
+.tab-btn {
+  flex: 1 1 0;
+  min-width: 56px;
+  max-width: 88px;
+  min-height: 56px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0;
+  background: none;
+  border: none;
+  border-radius: 14px;
+  color: var(--ui-text);
+  font-family: 'Nunito', sans-serif;
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.tab-circle {
+  width: 60px;
+  height: 60px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--tab-color);
+  color: #fff;
+  border: 2px solid rgba(255,255,255,0.35);
+  box-shadow: 0 3px 8px rgba(0,0,0,0.35);
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+}
+/* Each circle always wears its own game's colour. */
+.tab-wordhunt  { --tab-color: #3f8636; }
+.tab-anagrams  { --tab-color: #7446bd; }
+.tab-wordbites { --tab-color: #2a6cc4; }
+.tab-mystery   { --tab-color: #bb363d; }
+
+.tab-label {
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.2;
+  text-align: center;
+  /* dark backing keeps the small text readable over the bright spot in the background */
+  background: rgba(0,0,0,0.35);
+  border-radius: 8px;
+  padding: 2px 4px;
+}
+.tab-btn:active .tab-circle { transform: scale(0.94); }
+.tab-btn[aria-selected="true"] .tab-circle {
+  transform: scale(1.06);
+  border: 3px solid #fff;
+  box-shadow: 0 0 0 3px rgba(0,0,0,0.35), 0 0 16px rgba(255,255,255,0.45);
+}
+/* Selection is also marked without relying on colour: an underline under the name. */
+.tab-btn[aria-selected="true"] .tab-label { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.tab-btn:focus-visible { outline: 3px dashed var(--ui-text); outline-offset: 1px; }
+
+@media (prefers-reduced-motion: reduce) {
+  body.tab-ready,
+  .tab-circle { transition: none; }
+  .tab-btn:active .tab-circle { transform: none; }
+  .tab-btn[aria-selected="true"] .tab-circle { transform: none; }
+}

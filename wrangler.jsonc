@@ -1,0 +1,9 @@
+{
+  "name": "wordhunt",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-11-01",
+  "assets": { "directory": "public" },
+  "rules": [{ "type": "Text", "globs": ["**/*.txt"], "fallthrough": false }],
+  "durable_objects": { "bindings": [{ "name": "GAMES", "class_name": "Game" }, { "name": "WORDS", "class_name": "Words" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Game", "Words"] }]
+}
